@@ -1,0 +1,39 @@
+<div class="my-1 bg-gray-200 rounded-lg p-1">
+  <div class="flex items-center gap-2 p-1">
+    <input
+      [id]="item().description"
+      type="checkbox"
+      (change)="item().done = !item().done"
+      [checked]="item().done"
+      class="w-4 h-4" />
+    <label [for]="item().description">{{item().description}}</label>
+  </div>
+
+  @if (!editable) {
+  <div class="w-full flex gap-1 p-1">
+    <button class="w-full text-sm rounded-md mb-2 bg-gray-500 text-gray-200" (click)="editable = !editable">Edit</button>
+    <button class="w-full text-sm rounded-md mb-2 bg-red-300" (click)="remove.emit(this.item())">Delete</button>
+  </div>
+  }
+
+  <!-- This section shows only if user clicks Edit button -->
+  @if (editable) {
+  <div class="">
+    <div class="px-1">
+      <input
+        class="w-full border-gray-800 border rounded-md px-2 mb-2"
+        placeholder="edit item"
+        [value]="item().description"
+        #editedItem
+        (keyup.enter)="saveItem(editedItem.value)" />
+    </div>
+
+    <div class="w-full flex gap-1 p-1">
+      <button class="w-full text-sm rounded-md mb-2 border text-gray-800" (click)="editable = !editable">Cancel</button>
+      <button class="w-full text-sm rounded-md mb-2 bg-amber-400 text-gray-700" (click)="saveItem(editedItem.value)">
+        Save
+      </button>
+    </div>
+  </div>
+  }
+</div>
